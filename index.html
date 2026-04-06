@@ -411,22 +411,27 @@ button:hover { transform: translateY(-1px); }
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      const xStart = originX + minX * scale;
+      const xEnd = originX + maxX * scale;
+      const yTop = originY - maxY * scale;
+      const yBottom = originY - minY * scale;
+
       ctx.lineWidth = 1.4;
       ctx.strokeStyle = '#cbd5e1';
 
       for (let x = minX; x <= maxX; x++) {
         const px = toCanvasX(x);
         ctx.beginPath();
-        ctx.moveTo(px, paddingTop);
-        ctx.lineTo(px, paddingTop + (maxY - minY) * scale);
+        ctx.moveTo(px, yTop);
+        ctx.lineTo(px, yBottom);
         ctx.stroke();
       }
 
       for (let y = minY; y <= maxY; y++) {
         const py = toCanvasY(y);
         ctx.beginPath();
-        ctx.moveTo(paddingLeft, py);
-        ctx.lineTo(paddingLeft + (maxX - minX) * scale, py);
+        ctx.moveTo(xStart, py);
+        ctx.lineTo(xEnd, py);
         ctx.stroke();
       }
 
@@ -434,35 +439,41 @@ button:hover { transform: translateY(-1px); }
       ctx.lineWidth = 3;
 
       ctx.beginPath();
-      ctx.moveTo(paddingLeft, originY);
-      ctx.lineTo(paddingLeft + (maxX - minX) * scale, originY);
+      ctx.moveTo(xStart, originY);
+      ctx.lineTo(xEnd, originY);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.moveTo(originX, paddingTop);
-      ctx.lineTo(originX, paddingTop + (maxY - minY) * scale);
+      ctx.moveTo(originX, yTop);
+      ctx.lineTo(originX, yBottom);
       ctx.stroke();
 
       ctx.fillStyle = '#111827';
       ctx.font = '13px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
 
       for (let x = minX; x <= maxX; x++) {
         const px = toCanvasX(x);
         if (x !== 0) {
-          ctx.fillText(String(x), px - 4, originY + 18);
+          ctx.fillText(String(x), px, originY + 10);
         }
       }
 
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
       for (let y = minY; y <= maxY; y++) {
         const py = toCanvasY(y);
         if (y !== 0) {
-          ctx.fillText(String(y), originX + 8, py + 4);
+          ctx.fillText(String(y), originX + 10, py);
         }
       }
 
-      ctx.fillText('0', originX + 8, originY + 18);
-      ctx.fillText('x', paddingLeft + (maxX - minX) * scale + 10, originY + 4);
-      ctx.fillText('y', originX - 6, paddingTop - 8);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('0', originX + 10, originY + 10);
+      ctx.fillText('x', xEnd + 12, originY - 10);
+      ctx.fillText('y', originX + 8, yTop - 16);
     }
 
     function drawParabola(parabola) {
@@ -577,6 +588,3 @@ button:hover { transform: translateY(-1px); }
 
 </body>
 </html>
-
-
- 
