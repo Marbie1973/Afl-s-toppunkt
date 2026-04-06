@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toppunkt-spil</title>
+  <style>
+    * { box-sizing: border-box; }
+
+```
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #eaf4ff 0%, #eef9f0 100%);
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 2.2rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #4b5563;
+  line-height: 1.5;
+  font-size: 1.05rem;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px 220px;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.stat-box {
+  background: #f3f4f6;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-label {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.progress-wrap {
+  margin-top: 18px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: #4b5563;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 18px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  transition: width 0.35s ease;
+}
+
+.feedback {
+  margin-top: 18px;
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.neutral { background: #eef2ff; color: #3730a3; }
+.success { background: #dcfce7; color: #166534; }
+.error { background: #fee2e2; color: #991b1b; }
+.warn { background: #fef3c7; color: #92400e; }
+
+.graph-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.canvas-box {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.side-panel {
+  background: #f9fafb;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.side-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.instruction {
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  font-size: 0.98rem;
+}
+
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  width: 100%;
+  height: 54px;
+  border: 2px solid #d1d5db;
+  border-radius: 16px;
+  padding: 0 14px;
+  font-size: 1.1rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.hint {
+  color: #6b7280;
+  font-size: 0.92rem;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+button:hover { transform: translateY(-1px); }
+
+.primary {
+  background: #2563eb;
+  color: white;
+}
+
+.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.success-screen {
+  display: none;
+  text-align: center;
+}
+
+.trophy {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.success-screen h2 {
+  font-size: 2rem;
+  margin: 0 0 10px;
+}
+
+.success-message {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 18px;
+}
+
+.done-box {
+  background: #f3f4f6;
+  border-radius: 18px;
+  padding: 18px;
+  font-size: 1.05rem;
+  color: #374151;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .top-grid { grid-template-columns: 1fr; }
+  .graph-wrap { grid-template-columns: 1fr; }
+}
+```
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="gameScreen">
+      <div class="card">
+        <h1>Spil: Find toppunktet</h1>
+        <div class="subtitle">
+          Aflæs toppunktet på parablen i koordinatsystemet.<br>
+          Du skal have <strong>5 rigtige i træk</strong> for at vinde spillet.
+        </div>
+
+```
+    <div class="top-grid">
+      <div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Fremgang mod 5 rigtige</span>
+            <span id="progressText">0/5</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="feedback neutral" id="feedback">Aflæs toppunktet og skriv koordinaterne ind.</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label">I træk</div>
+        <div class="stat-value" id="streak">0</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label">Bedste</div>
+        <div class="stat-value" id="best">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="graph-wrap">
+      <div class="canvas-box">
+        <canvas id="graph" width="620" height="420"></canvas>
+      </div>
+
+      <div class="side-panel">
+        <div class="side-title">Skriv toppunktet</div>
+        <div class="instruction">
+          Find punktet, hvor parablen vender. Skriv derefter x- og y-koordinaten for toppunktet.
+        </div>
+
+        <div class="input-group">
+          <label for="xInput">x-koordinat</label>
+          <input id="xInput" type="number" step="1" placeholder="Skriv x-værdien">
+          <div class="hint">Toppunktets placering vandret</div>
+        </div>
+
+        <div class="input-group">
+          <label for="yInput">y-koordinat</label>
+          <input id="yInput" type="number" step="1" placeholder="Skriv y-værdien">
+          <div class="hint">Toppunktets placering lodret</div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" id="checkBtn">Tjek svar</button>
+          <button class="secondary" id="restartBtn">Start forfra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card success-screen" id="successScreen">
+  <div class="trophy">🏆</div>
+  <h2>Fantastisk arbejde!</h2>
+  <div class="success-message">
+    Du har aflæst toppunktet korrekt på <strong>5 parabler i træk</strong>.
+  </div>
+  <div class="done-box">
+    Super flot. Nu er du klar til at arbejde videre med toppunkter og parabler.
+  </div>
+  <button class="primary" id="playAgainBtn">Prøv igen</button>
+</div>
+```
+
+  </div>
+
+  <script>
+    const encouragements = [
+      'Flot! Du aflæste toppunktet helt korrekt.',
+      'Yes! Det er det rigtige toppunkt.',
+      'Super godt! Du læser grafen sikkert.',
+      'Stærkt! Endnu et korrekt toppunkt.',
+      'Perfekt! Du har helt styr på parablen.',
+      'Godt set! Toppunktet er ramt præcist.'
+    ];
+
+    const gentleCorrections = [
+      'Ikke helt endnu – kig efter hvor parablen vender.',
+      'Tæt på. Se én gang til på koordinaterne for toppunktet.',
+      'Prøv igen. Toppunktet er det højeste eller laveste punkt på parablen.',
+      'Næsten – aflæs både x- og y-koordinaten meget præcist.'
+    ];
+
+    const canvas = document.getElementById('graph');
+    const ctx = canvas.getContext('2d');
+
+    const streakEl = document.getElementById('streak');
+    const bestEl = document.getElementById('best');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const feedbackEl = document.getElementById('feedback');
+    const xInput = document.getElementById('xInput');
+    const yInput = document.getElementById('yInput');
+    const gameScreen = document.getElementById('gameScreen');
+    const successScreen = document.getElementById('successScreen');
+
+    let current = null;
+    let streak = 0;
+    let best = 0;
+
+    const scale = 32;
+    const originX = canvas.width / 2;
+    const originY = canvas.height / 2;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomFrom(arr) {
+      return arr[randInt(0, arr.length - 1)];
+    }
+
+    function generateParabola() {
+      const h = randInt(-5, 5);
+      const k = randInt(-4, 4);
+      const a = Math.random() < 0.5 ? 1 : -1;
+      return { a, h, k };
+    }
+
+    function toCanvasX(x) {
+      return originX + x * scale;
+    }
+
+    function toCanvasY(y) {
+      return originY - y * scale;
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#e5e7eb';
+
+      for (let x = 0; x <= canvas.width; x += scale) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+
+      for (let y = 0; y <= canvas.height; y += scale) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.moveTo(0, originY);
+      ctx.lineTo(canvas.width, originY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(originX, 0);
+      ctx.lineTo(originX, canvas.height);
+      ctx.stroke();
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px Arial';
+
+      for (let i = -9; i <= 9; i++) {
+        if (i !== 0) {
+          ctx.fillText(i, toCanvasX(i) - 4, originY + 15);
+          ctx.fillText(i, originX + 6, toCanvasY(i) + 4);
+        }
+      }
+
+      ctx.fillText('0', originX + 6, originY + 15);
+      ctx.fillText('x', canvas.width - 14, originY - 8);
+      ctx.fillText('y', originX + 8, 14);
+    }
+
+    function drawParabola(parabola) {
+      drawGrid();
+
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+
+      let first = true;
+      for (let px = 0; px <= canvas.width; px++) {
+        const x = (px - originX) / scale;
+        const y = parabola.a * Math.pow(x - parabola.h, 2) + parabola.k;
+        const py = toCanvasY(y);
+
+        if (first) {
+          ctx.moveTo(px, py);
+          first = false;
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+    }
+
+    function setFeedback(text, type) {
+      feedbackEl.textContent = text;
+      feedbackEl.className = 'feedback ' + type;
+    }
+
+    function updateStats() {
+      streakEl.textContent = streak;
+      bestEl.textContent = best;
+      progressTextEl.textContent = streak + '/5';
+      progressFillEl.style.width = (streak / 5) * 100 + '%';
+    }
+
+    function clearInputs() {
+      xInput.value = '';
+      yInput.value = '';
+      xInput.focus();
+    }
+
+    function newRound() {
+      current = generateParabola();
+      drawParabola(current);
+      clearInputs();
+    }
+
+    function finishGame() {
+      gameScreen.style.display = 'none';
+      successScreen.style.display = 'block';
+    }
+
+    function restartGame() {
+      streak = 0;
+      best = 0;
+      updateStats();
+      setFeedback('Aflæs toppunktet og skriv koordinaterne ind.', 'neutral');
+      successScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+      newRound();
+    }
+
+    function checkAnswer() {
+      if (xInput.value === '' || yInput.value === '') {
+        setFeedback('Skriv først både x- og y-koordinaten.', 'warn');
+        return;
+      }
+
+      const x = Number(xInput.value);
+      const y = Number(yInput.value);
+
+      if (x === current.h && y === current.k) {
+        streak += 1;
+        if (streak > best) best = streak;
+        updateStats();
+        setFeedback(randomFrom(encouragements), 'success');
+
+        if (streak >= 5) {
+          setTimeout(finishGame, 700);
+        } else {
+          setTimeout(newRound, 700);
+        }
+      } else {
+        if (streak > best) best = streak;
+        streak = 0;
+        updateStats();
+        setFeedback(
+          randomFrom(gentleCorrections) + ' Rigtigt svar: toppunkt = (' + current.h + ', ' + current.k + ').',
+          'error'
+        );
+        setTimeout(newRound, 1400);
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+    document.getElementById('restartBtn').addEventListener('click', restartGame);
+    document.getElementById('playAgainBtn').addEventListener('click', restartGame);
+
+    [xInput, yInput].forEach(input => {
+      input.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          checkAnswer();
+        }
+      });
+    });
+
+    updateStats();
+    newRound();
+  </script>
+
+</body>
+</html>
